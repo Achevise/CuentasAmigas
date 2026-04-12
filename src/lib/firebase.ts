@@ -1,11 +1,6 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import {
-  initializeFirestore,
-  persistentLocalCache,
-  persistentMultipleTabManager,
-  getFirestore,
-} from 'firebase/firestore';
-import { initializeAuth, getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
+import { getAuth } from 'firebase/auth';
 
 const firebaseConfig = {
   apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
@@ -16,22 +11,9 @@ const firebaseConfig = {
   appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
 
-// Prevent re-initialization on hot reload
-const isFirstInit = getApps().length === 0;
-const app = isFirstInit ? initializeApp(firebaseConfig) : getApp();
+const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 
-// Auth — sin persistencia nativa para compatibilidad con Expo Go
-export const auth = isFirstInit
-  ? initializeAuth(app)
-  : getAuth(app);
-
-// Firestore con persistencia offline
-export const db = isFirstInit
-  ? initializeFirestore(app, {
-      localCache: persistentLocalCache({
-        tabManager: persistentMultipleTabManager(),
-      }),
-    })
-  : getFirestore(app);
+export const auth = getAuth(app);
+export const db = getFirestore(app);
 
 export default app;
