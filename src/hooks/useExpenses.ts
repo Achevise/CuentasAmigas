@@ -41,13 +41,20 @@ export function useExpenses(groupId: string) {
       orderBy('date', 'desc'),
     );
 
-    const unsub = onSnapshot(q, (snap) => {
-      const data = snap.docs.map((d) =>
-        toExpense(d.id, groupId, d.data() as Record<string, unknown>),
-      );
-      setExpenses(data);
-      setLoading(false);
-    });
+    const unsub = onSnapshot(
+      q,
+      (snap) => {
+        const data = snap.docs.map((d) =>
+          toExpense(d.id, groupId, d.data() as Record<string, unknown>),
+        );
+        setExpenses(data);
+        setLoading(false);
+      },
+      (error) => {
+        console.error('[useExpenses] onSnapshot error:', error);
+        setLoading(false);
+      },
+    );
 
     return unsub;
   }, [groupId]);

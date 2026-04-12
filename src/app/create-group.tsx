@@ -12,7 +12,7 @@ const CURRENCIES = ['EUR', 'USD', 'GBP', 'MXN', 'ARS', 'COP'];
 
 export default function CreateGroupScreen() {
   const router = useRouter();
-  const uid = useAuthStore((s) => s.uid);
+  const { uid } = useAuthStore();
   const [name, setName] = useState('');
   const [currency, setCurrency] = useState('EUR');
   const [loading, setLoading] = useState(false);
@@ -27,8 +27,10 @@ export default function CreateGroupScreen() {
     setLoading(true);
     try {
       const groupId = await createGroup(name.trim(), currency, uid);
+      console.log('[create-group] created, navigating to', groupId);
       router.replace(`/group/${groupId}`);
     } catch (e) {
+      console.error('[create-group] error:', e);
       Alert.alert('Error', 'No se pudo crear el grupo. Inténtalo de nuevo.');
     } finally {
       setLoading(false);

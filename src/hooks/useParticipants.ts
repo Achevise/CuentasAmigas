@@ -40,13 +40,20 @@ export function useParticipants(groupId: string) {
       orderBy('createdAt', 'asc'),
     );
 
-    const unsub = onSnapshot(q, (snap) => {
-      const data = snap.docs.map((d) =>
-        toParticipant(d.id, groupId, d.data() as Record<string, unknown>),
-      );
-      setParticipants(data);
-      setLoading(false);
-    });
+    const unsub = onSnapshot(
+      q,
+      (snap) => {
+        const data = snap.docs.map((d) =>
+          toParticipant(d.id, groupId, d.data() as Record<string, unknown>),
+        );
+        setParticipants(data);
+        setLoading(false);
+      },
+      (error) => {
+        console.error('[useParticipants] onSnapshot error:', error);
+        setLoading(false);
+      },
+    );
 
     return unsub;
   }, [groupId]);
