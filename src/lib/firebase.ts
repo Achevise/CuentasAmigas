@@ -5,8 +5,7 @@ import {
   persistentMultipleTabManager,
   getFirestore,
 } from 'firebase/firestore';
-import { initializeAuth, getReactNativePersistence, getAuth } from 'firebase/auth';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { initializeAuth, getAuth } from 'firebase/auth';
 
 const firebaseConfig = {
   apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
@@ -21,14 +20,12 @@ const firebaseConfig = {
 const isFirstInit = getApps().length === 0;
 const app = isFirstInit ? initializeApp(firebaseConfig) : getApp();
 
-// Auth with AsyncStorage persistence (survives app restarts)
+// Auth — sin persistencia nativa para compatibilidad con Expo Go
 export const auth = isFirstInit
-  ? initializeAuth(app, {
-      persistence: getReactNativePersistence(AsyncStorage),
-    })
+  ? initializeAuth(app)
   : getAuth(app);
 
-// Firestore with offline persistence
+// Firestore con persistencia offline
 export const db = isFirstInit
   ? initializeFirestore(app, {
       localCache: persistentLocalCache({
