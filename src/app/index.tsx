@@ -2,7 +2,6 @@ import { View, Text, FlatList, TouchableOpacity, ActivityIndicator } from 'react
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useMyGroups } from '../hooks/useGroup';
-import { useAuthStore } from '../store/authStore';
 import type { Group } from '../types';
 
 function GroupCard({ group }: { group: Group }) {
@@ -24,10 +23,9 @@ function GroupCard({ group }: { group: Group }) {
 
 export default function HomeScreen() {
   const router = useRouter();
-  const uid = useAuthStore((s) => s.uid);
   const { groups, loading } = useMyGroups();
 
-  if (!uid || loading) {
+  if (loading) {
     return (
       <View className="flex-1 items-center justify-center bg-surface">
         <ActivityIndicator size="large" color="#4F46E5" />

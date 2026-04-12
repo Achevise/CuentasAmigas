@@ -1,11 +1,6 @@
-import { create } from 'zustand';
+import { getDeviceId } from '../lib/deviceId';
 
-interface AuthState {
-  uid: string | null;
-  setUid: (uid: string | null) => void;
+// Exporta el deviceId directamente, sin Zustand ni Firebase Auth
+export function useAuthStore() {
+  return { uid: getDeviceId() };
 }
-
-export const useAuthStore = create<AuthState>((set) => ({
-  uid: null,
-  setUid: (uid) => set({ uid }),
-}));
