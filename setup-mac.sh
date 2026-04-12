@@ -55,7 +55,19 @@ fi
 # 4. Instalar dependencias
 echo ""
 echo "📦 Instalando dependencias (puede tardar 1-2 min)..."
-npm install --legacy-peer-deps
+if ! npm install --legacy-peer-deps; then
+  echo -e "${YELLOW}Primer intento fallido. Usando expo install para resolver versiones...${NC}"
+  # Instalar paquetes base primero
+  npm install react react-native firebase zustand nativewind tailwindcss \
+    react-native-qrcode-svg react-native-svg \
+    @react-native-async-storage/async-storage \
+    @expo/vector-icons --legacy-peer-deps
+  # Expo resuelve automáticamente las versiones correctas de sus paquetes
+  npx expo install expo-router expo-camera expo-image-picker expo-sharing \
+    expo-clipboard expo-file-system expo-status-bar \
+    react-native-safe-area-context react-native-screens \
+    react-native-gesture-handler react-native-reanimated
+fi
 echo -e "${GREEN}✓ Dependencias instaladas${NC}"
 
 # 5. Configurar .env
